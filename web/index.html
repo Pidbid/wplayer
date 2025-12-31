@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WPlayer 投屏控制台</title>
+    <link rel="stylesheet" href="/web/style.css" />
+  </head>
+  <body>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <header class="hero">
+      <div class="hero__text">
+        <p class="hero__eyebrow">LAN CAST CONTROL</p>
+        <h1>WPlayer 投屏控制台</h1>
+        <p class="hero__subtitle">选择节目、刷新设备、切换播放模式，一键投屏。</p>
+      </div>
+      <div class="hero__status">
+        <div class="status-card" id="statusCard">
+          <span class="status-label">播放状态</span>
+          <strong id="statusText">待命</strong>
+          <span class="status-desc" id="statusDesc">请选择节目与设备</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card card--playlist">
+        <div class="card__header">
+          <h2>剧集列表</h2>
+          <span class="muted">点击集数打开控制弹窗</span>
+        </div>
+        <div class="playlist" id="groupList"></div>
+        <div class="selected">
+          <div>
+            <span class="label">当前选择</span>
+            <strong id="selectedTitle">未选择</strong>
+          </div>
+          <p id="selectedUrl" class="muted">请先选择节目</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>WPlayer · 内置网页控制</span>
+    </footer>
+
+    <div class="modal" id="castModal" aria-hidden="true">
+      <div class="modal__backdrop" data-close="true"></div>
+      <div class="modal__content">
+        <div class="modal__header">
+          <div>
+            <span class="label">正在操作</span>
+            <h3 id="modalTitle">未选择</h3>
+          </div>
+          <button class="ghost" id="closeModal">关闭</button>
+        </div>
+
+        <p id="modalUrl" class="muted">请选择集数</p>
+
+        <div class="modal__section">
+          <div class="section-header">
+            <h4>设备</h4>
+            <button id="refreshDevices" class="ghost">刷新</button>
+          </div>
+          <div class="devices">
+            <ul id="deviceList"></ul>
+          </div>
+        </div>
+
+        <div class="modal__section">
+          <h4>播放模式</h4>
+          <div class="mode__options">
+            <button data-mode="direct" class="mode-btn is-active">透传</button>
+            <button data-mode="transcode" class="mode-btn">转码</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="playBtn" class="primary">开始</button>
+          <button id="stopBtn" class="ghost">停止</button>
+        </div>
+
+        <div class="modal__status">
+          <span class="status-label">播放状态</span>
+          <strong id="modalStatusText">待命</strong>
+          <span class="status-desc" id="modalStatusDesc">请选择设备并播放</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="/web/app.js"></script>
+  </body>
+</html>
